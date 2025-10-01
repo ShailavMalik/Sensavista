@@ -1,18 +1,33 @@
-import { useState, useEffect } from 'react';
-import { Search, Network, Lock, Zap, Globe, Brain, Users, Linkedin, Shield, ArrowUp, FileText, Database } from 'lucide-react';
+import { useState, useEffect } from "react";
+import {
+  Search,
+  Network,
+  Lock,
+  Zap,
+  Globe,
+  Brain,
+  Users,
+  Linkedin,
+  Shield,
+  ArrowUp,
+  FileText,
+  Database,
+} from "lucide-react";
 
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [subtitle, setSubtitle] = useState('');
-  const fullSubtitle = 'Secure. Seamless. Contextual.';
+  const [subtitle, setSubtitle] = useState("");
+  const fullSubtitle = "Secure. Seamless. Contextual.";
+  const [signupEmail, setSignupEmail] = useState("");
+  const [signedUp, setSignedUp] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 500);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -30,7 +45,7 @@ function App() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -46,9 +61,11 @@ function App() {
               Sensavista
             </span>
           </div>
-          <button className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 hover:scale-105 transition-all shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40">
+          <a
+            href="#signup"
+            className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 hover:scale-105 transition-all shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40">
             Get Notified
-          </button>
+          </a>
         </div>
       </nav>
 
@@ -61,19 +78,24 @@ function App() {
               Under Development
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight max-w-5xl mx-auto animate-fade-in-up">
-              Sensavista — Advanced Offline AI Search for Documents, Images & Audio
+              Sensavista — Advanced Offline AI Search for Documents, Images &
+              Audio
             </h1>
             <p className="text-2xl md:text-3xl font-medium bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-10 min-h-[2.5rem] animate-fade-in delay-200">
               {subtitle}
               <span className="animate-pulse">|</span>
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6 animate-fade-in delay-300">
-              <button className="px-10 py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl font-bold text-lg hover:from-blue-700 hover:to-cyan-700 transition-all shadow-2xl shadow-blue-600/40 hover:shadow-blue-600/60 hover:scale-110 w-full sm:w-auto transform">
+              <a
+                href="#signup"
+                className="px-10 py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl font-bold text-lg hover:from-blue-700 hover:to-cyan-700 transition-all shadow-2xl shadow-blue-600/40 hover:shadow-blue-600/60 hover:scale-110 w-full sm:w-auto transform text-center">
                 Join Waitlist
-              </button>
-              <button className="px-10 py-5 bg-white text-slate-900 rounded-xl font-bold text-lg hover:bg-slate-100 transition-all border-2 border-slate-300 shadow-lg hover:scale-110 w-full sm:w-auto transform hover:border-blue-400">
+              </a>
+              <a
+                href="#features"
+                className="px-10 py-5 bg-white text-slate-900 rounded-xl font-bold text-lg hover:bg-slate-100 transition-all border-2 border-slate-300 shadow-lg w-full sm:w-auto transform hover:border-blue-400">
                 Learn More
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -83,14 +105,15 @@ function App() {
       <div className="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent shadow-lg"></div>
 
       {/* Grouped Features Section */}
-      <section className="py-32 px-6 bg-white">
+      <section id="features" className="py-32 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-24">
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
               Powerful Features
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Built for researchers, enterprises, and privacy-conscious users who need intelligent search without compromising security
+              Built for researchers, enterprises, and privacy-conscious users
+              who need intelligent search without compromising security
             </p>
           </div>
 
@@ -104,10 +127,14 @@ function App() {
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <Search className="w-6 h-6 text-blue-600" />
-                    <h3 className="text-2xl font-bold text-slate-900">Data Ingestion & Search</h3>
+                    <h3 className="text-2xl font-bold text-slate-900">
+                      Data Ingestion & Search
+                    </h3>
                   </div>
                   <p className="text-lg text-slate-600 leading-relaxed">
-                    Support for PDF, DOC/DOCX, images, and audio formats. Natural language and cross-modal search with context-aware answers, real-time citations, and exact source locations.
+                    Support for PDF, DOC/DOCX, images, and audio formats.
+                    Natural language and cross-modal search with context-aware
+                    answers, real-time citations, and exact source locations.
                   </p>
                 </div>
               </div>
@@ -122,17 +149,24 @@ function App() {
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <Lock className="w-6 h-6 text-cyan-600" />
-                    <h3 className="text-2xl font-bold text-slate-900">AI & Offline Architecture</h3>
+                    <h3 className="text-2xl font-bold text-slate-900">
+                      AI & Offline Architecture
+                    </h3>
                   </div>
                   <p className="text-lg text-slate-600 leading-relaxed">
-                    Powered by quantized Llama 3 8B models with auto speech-to-text and image understanding. 100% offline operation guarantees total data control with local vector database.
+                    Powered by quantized Llama 3 8B models with auto
+                    speech-to-text and image understanding. 100% offline
+                    operation guarantees total data control with local vector
+                    database.
                   </p>
                 </div>
               </div>
               {/* Offline security visual indicator */}
               <div className="mt-6 flex items-center gap-3 p-4 bg-cyan-100/50 rounded-xl border border-cyan-200">
                 <Shield className="w-6 h-6 text-cyan-700" />
-                <span className="text-sm font-medium text-cyan-900">Your data never touches the cloud</span>
+                <span className="text-sm font-medium text-cyan-900">
+                  Your data never touches the cloud
+                </span>
               </div>
             </div>
 
@@ -145,17 +179,23 @@ function App() {
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <Users className="w-6 h-6 text-blue-600" />
-                    <h3 className="text-2xl font-bold text-slate-900">Collaboration & History</h3>
+                    <h3 className="text-2xl font-bold text-slate-900">
+                      Collaboration & History
+                    </h3>
                   </div>
                   <p className="text-lg text-slate-600 leading-relaxed">
-                    Auto-discover peers over LAN, share indexes, and synchronize data in real-time. Track search history with synced audio/video playback and complete audit trails.
+                    Auto-discover peers over LAN, share indexes, and synchronize
+                    data in real-time. Track search history with synced
+                    audio/video playback and complete audit trails.
                   </p>
                 </div>
               </div>
               {/* LAN sync visual indicator */}
               <div className="mt-6 flex items-center gap-3 p-4 bg-blue-100/50 rounded-xl border border-blue-200">
                 <Network className="w-6 h-6 text-blue-700 animate-pulse" />
-                <span className="text-sm font-medium text-blue-900">Seamless peer-to-peer sync over local network</span>
+                <span className="text-sm font-medium text-blue-900">
+                  Seamless peer-to-peer sync over local network
+                </span>
               </div>
             </div>
 
@@ -168,17 +208,23 @@ function App() {
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <Globe className="w-6 h-6 text-cyan-600" />
-                    <h3 className="text-2xl font-bold text-slate-900">Knowledge Management & Multilingual</h3>
+                    <h3 className="text-2xl font-bold text-slate-900">
+                      Knowledge Management & Multilingual
+                    </h3>
                   </div>
                   <p className="text-lg text-slate-600 leading-relaxed">
-                    Entity timelines, visual relation explorer for contextual links, and session bookmarks. Hindi OCR with multilingual toggle for seamless English-Hindi accessibility.
+                    Entity timelines, visual relation explorer for contextual
+                    links, and session bookmarks. Hindi OCR with multilingual
+                    toggle for seamless English-Hindi accessibility.
                   </p>
                 </div>
               </div>
               {/* AI intelligence visual indicator */}
               <div className="mt-6 flex items-center gap-3 p-4 bg-cyan-100/50 rounded-xl border border-cyan-200">
                 <Brain className="w-6 h-6 text-cyan-700 animate-pulse" />
-                <span className="text-sm font-medium text-cyan-900">Intelligent context understanding across languages</span>
+                <span className="text-sm font-medium text-cyan-900">
+                  Intelligent context understanding across languages
+                </span>
               </div>
             </div>
           </div>
@@ -205,9 +251,12 @@ function App() {
               <div className="w-24 h-24 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto mb-6 transform transition-transform hover:rotate-6 hover:scale-110">
                 <Users className="w-12 h-12 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4">Researchers</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                Researchers
+              </h3>
               <p className="text-lg text-slate-600 leading-relaxed">
-                Find connections and insights across vast libraries of papers, notes, and recordings instantly.
+                Find connections and insights across vast libraries of papers,
+                notes, and recordings instantly.
               </p>
             </div>
 
@@ -215,9 +264,12 @@ function App() {
               <div className="w-24 h-24 bg-gradient-to-br from-cyan-600 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-6 transform transition-transform hover:rotate-6 hover:scale-110">
                 <Lock className="w-12 h-12 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4">Enterprises</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                Enterprises
+              </h3>
               <p className="text-lg text-slate-600 leading-relaxed">
-                Keep sensitive data secure with offline operation and LAN collaboration without cloud dependencies.
+                Keep sensitive data secure with offline operation and LAN
+                collaboration without cloud dependencies.
               </p>
             </div>
 
@@ -225,9 +277,12 @@ function App() {
               <div className="w-24 h-24 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto mb-6 transform transition-transform hover:rotate-6 hover:scale-110">
                 <Shield className="w-12 h-12 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-4">Privacy Advocates</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                Privacy Advocates
+              </h3>
               <p className="text-lg text-slate-600 leading-relaxed">
-                Complete control over your data. No cloud uploads, no tracking, no compromises whatsoever.
+                Complete control over your data. No cloud uploads, no tracking,
+                no compromises whatsoever.
               </p>
             </div>
           </div>
@@ -238,7 +293,9 @@ function App() {
       <div className="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent shadow-lg"></div>
 
       {/* CTA Section with Privacy Statement */}
-      <section className="py-32 px-6 bg-gradient-to-br from-blue-600 to-cyan-600">
+      <section
+        id="signup"
+        className="py-32 px-6 bg-gradient-to-br from-blue-600 to-cyan-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
             Be The First To Experience Sensavista
@@ -261,14 +318,35 @@ function App() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="px-6 py-4 rounded-xl text-lg w-full sm:w-96 focus:outline-none focus:ring-4 focus:ring-white/50 shadow-xl"
-            />
-            <button className="px-10 py-4 bg-white text-blue-600 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all shadow-2xl hover:scale-110 w-full sm:w-auto transform animate-pulse-glow">
-              Get Early Access
-            </button>
+            {!signedUp ? (
+              <>
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={signupEmail}
+                  onChange={(e) => setSignupEmail(e.target.value)}
+                  className="px-6 py-4 rounded-xl text-lg w-full sm:w-96 focus:outline-none focus:ring-4 focus:ring-white/50 shadow-xl"
+                />
+                <button
+                  onClick={() => setSignedUp(true)}
+                  className="px-10 py-4 bg-white text-blue-600 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all shadow-2xl hover:scale-110 w-full sm:w-auto transform animate-pulse-glow">
+                  Get Early Access
+                </button>
+              </>
+            ) : (
+              <div className="bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl p-6 w-full sm:w-auto text-left">
+                <p className="text-white text-lg font-semibold">
+                  Thanks — you&apos;ll be informed by email when it&apos;s
+                  available.
+                </p>
+                {signupEmail ? (
+                  <p className="text-blue-100 text-sm mt-2">
+                    We will send updates to:{" "}
+                    <span className="font-medium">{signupEmail}</span>
+                  </p>
+                ) : null}
+              </div>
+            )}
           </div>
           <p className="text-blue-100 text-base leading-relaxed">
             We respect your privacy. No spam. Unsubscribe anytime.
@@ -282,34 +360,45 @@ function App() {
           {/* Connect with Us Section */}
           <div className="mb-16 pb-16 border-b border-slate-700">
             <div className="text-center">
-              <h3 className="text-2xl font-bold text-white mb-6">Connect With Us</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">
+                Connect With Us
+              </h3>
               <div className="flex items-center justify-center gap-2 mb-6">
-                <Linkedin className="w-5 h-5 text-blue-400" />
-                <p className="text-lg text-slate-300">Connect with our team lead Shailav Malik on LinkedIn</p>
+                <Linkedin className="w-4 h-4 text-blue-400" />
+                <p className="text-sm text-slate-300">
+                  Connect with our team lead Shailav Malik on LinkedIn
+                </p>
               </div>
               <a
                 href="https://www.linkedin.com/in/shailavmalik/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-lg transition-all shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/50 hover:scale-110 transform"
-              >
-                <Linkedin className="w-6 h-6" />
-                Connect on LinkedIn
+                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-sm transition-all shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/50 transform">
+                <Linkedin className="w-5 h-5" />
+                <span>Connect on LinkedIn</span>
               </a>
             </div>
           </div>
 
           {/* Footer Bottom */}
           <div className="flex flex-col md:flex-row justify-between items-center">
+            
             <div className="flex items-center gap-3 mb-6 md:mb-0">
               <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-lg flex items-center justify-center">
                 <Brain className="w-6 h-6 text-white" />
+                
               </div>
               <span className="text-xl font-bold text-white">Sensavista</span>
+              
             </div>
+            
             <div className="text-center md:text-right">
-              <p className="text-sm">© 2025 Sensavista. All rights reserved.</p>
-              <p className="text-sm mt-1">Multimodal RAG System for Offline Semantic Search</p>
+              <div className="inline-block bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-4 py-2 rounded-lg shadow-lg border border-white/10">
+                <p className="text-xs font-semibold">
+                  Sensavista — Smart India Hackathon 2025 • PS ID: <span className="font-mono">SIH25231</span>
+                </p>
+              </div>
+              
             </div>
           </div>
         </div>
@@ -319,10 +408,11 @@ function App() {
       <button
         onClick={scrollToTop}
         className={`fixed bottom-8 right-8 p-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full shadow-2xl hover:shadow-blue-600/50 hover:scale-110 transition-all duration-300 z-50 ${
-          showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
+          showScrollTop
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-10 pointer-events-none"
         }`}
-        aria-label="Scroll to top"
-      >
+        aria-label="Scroll to top">
         <ArrowUp className="w-6 h-6" />
       </button>
     </div>
